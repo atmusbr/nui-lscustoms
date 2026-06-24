@@ -21,8 +21,16 @@ const select = (value) => {
   <div class="flex flex-col items-stretch gap-6 h-full">
     <PageTitle :heading="part.name" />
     <div class="flex items-center gap-2">
-      <TabButton :active="!turbo.Selected" label="Desativado" @click="select(0)" />
-      <TabButton :active="!!turbo.Selected" label="Ativado" @click="select(1)" />
+      <TabButton
+        :active="!turbo.Selected"
+        label="Desativado"
+        @click="select(0)"
+      />
+      <TabButton
+        :active="!!turbo.Selected"
+        label="Ativado"
+        @click="select(1)"
+      />
     </div>
     <Transition name="fade">
       <div v-if="turbo.Selected" class="flex justify-center">

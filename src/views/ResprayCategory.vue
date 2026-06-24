@@ -73,8 +73,7 @@ const setType = (type) => {
         />
         <TabButton
           :active="
-            'object' == typeof selected.Selected &&
-            0 === selected.Selected.Type
+            'object' == typeof selected.Selected && 0 === selected.Selected.Type
           "
           label="Metálico"
           @click="setType(0)"

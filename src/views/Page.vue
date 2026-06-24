@@ -54,7 +54,9 @@ const select = (item) => {
         :key="i - 1"
         :icon="entry.icon"
         :value="
-          'object' == typeof customs.Price ? customs.Price[i - 1] : customs.Price
+          'object' == typeof customs.Price
+            ? customs.Price[i - 1]
+            : customs.Price
         "
         :number="i"
         :installed="customs.Installed === i - 1"

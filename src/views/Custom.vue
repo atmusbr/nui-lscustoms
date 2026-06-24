@@ -15,7 +15,10 @@ const settings = useSettingsStore();
 const customs = settings.customs.Respray[props.from];
 
 onMounted(() => {
-  apply("object" != typeof props.color ? settings.defaultRgb : props.color, true);
+  apply(
+    "object" != typeof props.color ? settings.defaultRgb : props.color,
+    true,
+  );
 });
 
 const apply = (color, force = false) => {

@@ -43,7 +43,9 @@ export const useSettingsStore = defineStore("settings", () => {
     close,
     tryClose: () => {
       if (leaving.value) return;
-      if (JSON.stringify(currentCustoms.value) !== JSON.stringify(customs.value))
+      if (
+        JSON.stringify(currentCustoms.value) !== JSON.stringify(customs.value)
+      )
         leaving.value = true;
       else close();
     },

@@ -260,8 +260,7 @@ onMounted(() => {
       <p class="text-white/50 text-center">
         Você realmente deseja aplicar as modificações ao veículo pelo valor de
         <span class="font-extrabold text-white"
-          >{{ theme.currency
-          }}{{ formatNumber(settings.price || 0) }}</span
+          >{{ theme.currency }}{{ formatNumber(settings.price || 0) }}</span
         >?
       </p>
     </Dialog>

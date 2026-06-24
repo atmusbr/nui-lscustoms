@@ -57,9 +57,7 @@ const props = defineProps({
       ]"
     >
       {{
-        installed
-          ? "Instalado"
-          : `${theme.currency}${""}${formatNumber(value)}`
+        installed ? "Instalado" : `${theme.currency}${""}${formatNumber(value)}`
       }}
     </div>
     <component :is="icon" class="w-12 h-12 min-w-12 min-h-12" />

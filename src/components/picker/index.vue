@@ -55,7 +55,7 @@ function hexToRgb(value) {
 }
 
 function rgbToHsb(r, g, b) {
-  ((r /= 255), (g /= 255), (b /= 255));
+  (r /= 255), (g /= 255), (b /= 255);
   const max = Math.max(r, g, b),
     min = Math.min(r, g, b);
   let h;
@@ -89,7 +89,7 @@ function hsbToHex(h, s, b) {
 }
 
 function hsbToRgb(h, s, v) {
-  ((s /= 100), (v /= 100));
+  (s /= 100), (v /= 100);
   const k = (n) => (n + h / 60) % 6,
     f = (n) => v * (1 - s * Math.max(0, Math.min(k(n), 4 - k(n), 1)));
   return [
@@ -107,7 +107,11 @@ function rgbToHex(r, g, b) {
 }
 
 watch([hue, saturationBrightness], () => {
-  hex.value = hsbToHex(hue.value, saturationBrightness.value[0], saturationBrightness.value[1]);
+  hex.value = hsbToHex(
+    hue.value,
+    saturationBrightness.value[0],
+    saturationBrightness.value[1],
+  );
   color.value = hex.value;
   emit("save", hex.value);
 });

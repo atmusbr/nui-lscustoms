@@ -95,8 +95,14 @@ if (import.meta.env.DEV && isBrowser()) {
     },
     // pintura — todas as 6 categorias
     Respray: {
-      PrimaryColour: { Selected: { Type: 0, Color: [200, 30, 40] }, Price: 1000 },
-      SecondaryColour: { Selected: { Type: 0, Color: [30, 40, 200] }, Price: 1000 },
+      PrimaryColour: {
+        Selected: { Type: 0, Color: [200, 30, 40] },
+        Price: 1000,
+      },
+      SecondaryColour: {
+        Selected: { Type: 0, Color: [30, 40, 200] },
+        Price: 1000,
+      },
       PearlescentColour: { Selected: 27, Installed: 0, Price: 1000 },
       WheelColour: { Selected: 0, Installed: 0, Price: 1000 },
       DashboardColour: { Selected: 64, Installed: 0, Price: 1000 },
@@ -130,7 +136,7 @@ if (import.meta.env.DEV && isBrowser()) {
   };
 
   window.fetch = async (input, init) => {
-    const url = typeof input === "string" ? input : input?.url ?? "";
+    const url = typeof input === "string" ? input : (input?.url ?? "");
     const m = /^https?:\/\/(?:lscustoms|vrp|nui-fallback)\/(.+)$/.exec(url);
     if (!m) return realFetch(input, init);
     let body = {};
@@ -171,7 +177,8 @@ if (import.meta.env.DEV && isBrowser()) {
 
   window.nui = {
     send,
-    open: () => send("Open", { Logo: "lscustoms.png", Customs: buildCustoms() }),
+    open: () =>
+      send("Open", { Logo: "lscustoms.png", Customs: buildCustoms() }),
     close: () => send("Close"),
     price: (v) => send("Price", v),
   };

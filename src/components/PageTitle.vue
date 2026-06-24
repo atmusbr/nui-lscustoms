@@ -21,7 +21,9 @@ defineProps({
       class="w-full py-3 px-7 bg-from/50 rounded-md flex items-center justify-between gap-4 overflow-hidden"
     >
       <p class="font-semibold text-xl truncate">{{ heading }}</p>
-      <p class="text-white/50 text-xs text-right whitespace-nowrap">{{ subheading }}</p>
+      <p class="text-white/50 text-xs text-right whitespace-nowrap">{{
+        subheading
+      }}</p>
     </div>
   </div>
 </template>

@@ -15,12 +15,7 @@ const position = ref({});
 const dialogIgnore = inject("dialogIgnore", []);
 
 const { width, height } = useWindowSize();
-const {
-  top,
-  bottom,
-  left,
-  width: selectWidth,
-} = useElementBounding(selectRef);
+const { top, bottom, left, width: selectWidth } = useElementBounding(selectRef);
 
 const updatePosition = () => {
   if (selectRef.value && dropdownRef.value) {
@@ -124,10 +119,7 @@ watch(show, (value) => {
 
 <template>
   <div ref="selectRef" class="relative">
-    <div
-      @click="toggle"
-      :class="{ 'cursor-pointer': !disabled }"
-    >
+    <div @click="toggle" :class="{ 'cursor-pointer': !disabled }">
       <slot
         name="trigger"
         :is-open="show"
@@ -142,11 +134,7 @@ watch(show, (value) => {
     </div>
     <Transition name="fade-down" mode="out-in">
       <Teleport v-if="show" to="body">
-        <div
-          :style="position"
-          ref="dropdownRef"
-          class="absolute z-[9999]"
-        >
+        <div :style="position" ref="dropdownRef" class="absolute z-[9999]">
           <slot
             name="content"
             :is-open="show"

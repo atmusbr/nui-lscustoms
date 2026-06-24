@@ -66,7 +66,11 @@ const routes = [
   { path: "/FuelTank", name: "FuelTank", component: Page },
   { path: "/Roof", name: "Roof", component: Page },
   { path: "/SuspensionUpgrade", name: "SuspensionUpgrade", component: Page },
-  { path: "/TransmissionUpgrade", name: "TransmissionUpgrade", component: Page },
+  {
+    path: "/TransmissionUpgrade",
+    name: "TransmissionUpgrade",
+    component: Page,
+  },
   { path: "/ShieldingUpgrade", name: "ShieldingUpgrade", component: Page },
   { path: "/Turbo", name: "Turbo", component: Turbo },
   { path: "/EngineUpgrade", name: "EngineUpgrade", component: Page },
