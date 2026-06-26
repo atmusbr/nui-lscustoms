@@ -70,9 +70,10 @@ useNuiEvent("Close", () => {
   settings.display = false;
 });
 
-useKeyboard("Space", () => {
+useKeyboard(" ", () => {
   if (!settings.display || paying.value || loading.value || settings.leaving)
     return;
+
   const now = Date.now();
   if ((now - lastSpace.value) / 1e3 >= 0.5) {
     lastSpace.value = now;
