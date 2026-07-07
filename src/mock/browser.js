@@ -178,7 +178,7 @@ if (import.meta.env.DEV && isBrowser()) {
   window.nui = {
     send,
     open: () =>
-      send("Open", { Logo: "lscustoms.png", Customs: buildCustoms() }),
+      send("Open", { Logo: "lscustoms.webp", Customs: buildCustoms() }),
     close: () => send("Close"),
     price: (v) => send("Price", v),
   };
