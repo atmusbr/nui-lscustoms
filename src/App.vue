@@ -11,7 +11,7 @@ import { useKeyboard } from "@composables/useKeyboard";
 import { useSettingsStore } from "@stores/settings";
 import { theme } from "@stores/theme";
 
-import Logo from "@icons/Logo.vue";
+import Scribble from "@icons/Scribble.vue";
 import Money from "@icons/Money.vue";
 import Exit from "@icons/Exit.vue";
 
@@ -53,8 +53,8 @@ const onLeave = () => {
 
 useNuiEvent("Open", (data) => {
   router.push({ name: "Home" });
-  const { Logo, Customs } = data;
-  logo.value = Logo;
+  const { Scribble, Customs } = data;
+  logo.value = Scribble;
   settings.currentCustoms = structuredClone(Customs);
   settings.customs = structuredClone(Customs);
   settings.price = 0;
@@ -120,7 +120,7 @@ onMounted(() => {
         class="absolute z-0 top-0 left-0 size-full bg-default pointer-events-none"
       >
         <div class="opacity-50">
-          <Logo
+          <Scribble
             :class="[
               'absolute -top-[25rem] -left-[17.5rem] w-[50rem] h-[50rem] opacity-5',
               theme.grayscale ? 'text-white' : 'text-main',
@@ -134,7 +134,7 @@ onMounted(() => {
                 : 'bg-shadow-circle',
             ]"
           />
-          <Logo
+          <Scribble
             :class="[
               'absolute -top-[29.5rem] -left-[25rem] w-[50rem] h-[50rem]',
               theme.grayscale ? 'text-white opacity-50' : 'text-main',
