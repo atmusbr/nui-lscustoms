@@ -96,10 +96,12 @@ if (import.meta.env.DEV && isBrowser()) {
     // pintura — todas as 6 categorias
     Respray: {
       PrimaryColour: {
+        Installed: { Type: 0, Color: [200, 30, 40] },
         Selected: { Type: 0, Color: [200, 30, 40] },
         Price: 1000,
       },
       SecondaryColour: {
+        Installed: { Type: 0, Color: [30, 40, 200] },
         Selected: { Type: 0, Color: [30, 40, 200] },
         Price: 1000,
       },

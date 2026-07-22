@@ -53,8 +53,8 @@ const onLeave = () => {
 
 useNuiEvent("Open", (data) => {
   router.push({ name: "Home" });
-  const { Scribble, Customs } = data;
-  logo.value = Scribble;
+  const { Logo, Customs } = data;
+  logo.value = Logo;
   settings.currentCustoms = structuredClone(Customs);
   settings.customs = structuredClone(Customs);
   settings.price = 0;
