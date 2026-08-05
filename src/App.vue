@@ -17,6 +17,8 @@ import Exit from "@icons/Exit.vue";
 
 import Dialog from "@components/Dialog.vue";
 import TitleDescription from "@components/TitleDescription.vue";
+import AdminPanel from "@components/AdminPanel.vue";
+import Toasts from "@components/Toasts.vue";
 
 const router = useRouter();
 const settings = useSettingsStore();
@@ -278,5 +280,7 @@ onMounted(() => {
         veículo?
       </p>
     </Dialog>
+    <AdminPanel />
+    <Toasts />
   </div>
 </template>

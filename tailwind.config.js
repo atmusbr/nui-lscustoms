@@ -49,12 +49,17 @@ export default {
           "50%": { strokeDasharray: "89, 200", strokeDashoffset: "-35" },
           "100%": { strokeDasharray: "89, 200", strokeDashoffset: "-124" },
         },
+        progress: {
+          "0%": { width: "100%" },
+          "100%": { width: "0%" },
+        },
         rotate: {
           "100%": { transform: "rotate(360deg)" },
         },
       },
       animation: {
         dash: "dash 1.75s ease-in-out infinite",
+        progress: "progress var(--timeout, 5s) linear",
         rotate: "rotate 1.5s linear infinite",
       },
       dropShadow: {

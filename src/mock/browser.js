@@ -4,6 +4,7 @@
  * ativa dentro do CEF do jogo.
  */
 import isBrowser from "@utils/isBrowser";
+import catalog from "@data/catalog";
 
 if (import.meta.env.DEV && isBrowser()) {
   const RESOURCE = "lscustoms";
@@ -15,16 +16,95 @@ if (import.meta.env.DEV && isBrowser()) {
     window.GetParentResourceName = () => RESOURCE;
   }
 
+  const clone = (value) => JSON.parse(JSON.stringify(value));
+  const send = (Action, Payload) =>
+    window.postMessage({ Action, Payload }, "*");
+
+  // ── Admin (painel de administração: Mecânicas/Preços) ─────────────────────────
+  // `groups` não vem do theme.json real — mesclado aqui só para o painel
+  // admin (aba Grupos de Mecânicas) ter dados pra exibir no mock.
+  const groups = {
+    Admin: { Name: "Administração" },
+    PitStop: { Name: "Oficina (PitStop)" },
+    Mechanic: { Name: "Mecânicos" },
+  };
+
+  const knownUsers = {
+    1: "João Silva",
+    12: "Marina Costa",
+    24: "Arthur Ribeiro",
+  };
+
+  // 3 Mecânicas: cobre com/sem Groups, com/sem Passports, 1/2/3 baias —
+  // coordenadas reais das antigas `Locations` (agora migradas como baias de
+  // uma única mecânica no banco).
+  let nextShopId = 4;
+  let shops = [
+    {
+      Id: 1,
+      Name: "Los Santos Customs",
+      Logo: "lscustoms.webp",
+      Coords: [
+        { x: 724.57, y: -1401.61, z: 26.89, Heading: 90.71 },
+        { x: 724.45, y: -1393.18, z: 26.86, Heading: 90.71 },
+        { x: 740.84, y: -1374.05, z: 26.89, Heading: 272.13 },
+      ],
+      Groups: [],
+      Passports: [],
+    },
+    {
+      Id: 2,
+      Name: "Rampart (Mecânicos)",
+      Logo: "lscustoms.webp",
+      Coords: [{ x: 725.08, y: -1375.25, z: 37.63, Heading: 87.88 }],
+      Groups: ["Mechanic"],
+      Passports: [],
+    },
+    {
+      Id: 3,
+      Name: "Oficina Exclusiva",
+      Logo: "lscustoms.webp",
+      Coords: [
+        { x: 741.79, y: -1386.19, z: 37.71, Heading: 274.97 },
+        { x: 741.8, y: -1382.59, z: 37.71, Heading: 269.3 },
+      ],
+      Groups: [],
+      Passports: [{ Passport: 12, Name: "Marina Costa" }],
+    },
+  ];
+
+  // Preços: 42 categorias fixas + 5 de Upgrade com Tiers (%) — mesma forma
+  // que `lscustoms_prices` no banco (Price XOR Tiers, nunca os dois).
+  const UPGRADE_CATEGORIES = [
+    "EngineUpgrade",
+    "BrakeUpgrade",
+    "TransmissionUpgrade",
+    "SuspensionUpgrade",
+    "ShieldingUpgrade",
+  ];
+  let prices = Object.keys(catalog).map((Category, index) =>
+    UPGRADE_CATEGORIES.includes(Category)
+      ? { Category, Price: null, Tiers: [1, 2, 3, 8, 9, 10] }
+      : { Category, Price: 500 + (index % 20) * 100, Tiers: null },
+  );
+
+  const adminPayload = (Form) => ({
+    Shops: clone(shops),
+    Prices: clone(prices),
+    ...(Form ? { Form: clone(Form) } : {}),
+  });
+
   const realFetch = window.fetch.bind(window);
   let themeCache = null;
   const getTheme = async () => {
-    if (themeCache) return themeCache;
-    try {
-      themeCache = await (await realFetch(THEME_URL)).json();
-    } catch {
-      themeCache = null; // usa defaults do registerTheme
+    if (!themeCache) {
+      try {
+        themeCache = await (await realFetch(THEME_URL)).json();
+      } catch {
+        themeCache = null; // usa defaults do registerTheme
+      }
     }
-    return themeCache;
+    return { ...(themeCache || {}), groups };
   };
 
   // Payload de exemplo do evento "Open" — o suficiente para navegar todas as telas.
@@ -135,6 +215,99 @@ if (import.meta.env.DEV && isBrowser()) {
     Save: () => (console.log("[mock] Save"), true),
     Camera: () => ({}),
     Close: () => ({}),
+
+    // ── Admin ────────────────────────────────────────────────────────────
+    AdminClose: () => {
+      console.log("[mock] AdminClose");
+      return true;
+    },
+
+    SaveShop: (body) => {
+      const current = body.Id ? shops.find((s) => s.Id === body.Id) : null;
+      const name = (body.Name || "").trim();
+      if (!name)
+        return { Success: false, Message: "Informe um nome para a mecânica." };
+      if (!body.Coords || !body.Coords.length)
+        return {
+          Success: false,
+          Message: "Adicione ao menos uma baia no mapa.",
+        };
+
+      const saved = {
+        Id: current ? current.Id : nextShopId++,
+        Name: name,
+        Logo: body.Logo || "lscustoms.webp",
+        Coords: clone(body.Coords),
+        Groups: [...(body.Groups || [])],
+        Passports: (body.Passports || []).map((p) => ({
+          Passport: p.Passport,
+          Name: p.Name,
+        })),
+      };
+      const index = shops.findIndex((s) => s.Id === saved.Id);
+      if (index >= 0) shops.splice(index, 1, saved);
+      else shops.push(saved);
+      shops.sort((a, b) => a.Id - b.Id);
+
+      return {
+        Success: true,
+        Message: current ? "Mecânica atualizada." : "Mecânica criada.",
+        Shop: clone(saved),
+      };
+    },
+
+    DeleteShop: ({ Id }) => {
+      shops = shops.filter((s) => s.Id !== Id);
+      return true;
+    },
+
+    PlayerName: ({ Passport }) => {
+      const id = Number(Passport);
+      if (!id || id > 99999) return false;
+      return { Passport: id, Name: knownUsers[id] || `Usuário ${id}` };
+    },
+
+    GoToShop: ({ Id }) => {
+      console.log(`[mock] Teleporte simulado para a mecânica #${Id}.`);
+      return shops.some((s) => s.Id === Id);
+    },
+
+    // No jogo isto abre uma sessão contínua no mundo (fantasma via
+    // vRP.ObjectControlling, mostra as baias já existentes, deixa adicionar
+    // quantas quiser com H, finaliza com F); o mock só simula o resultado
+    // final adicionando uma baia aleatória antes de reabrir o painel.
+    SelectShopBays: (body) => {
+      const form = clone(body);
+      form.Coords = form.Coords || [];
+      const base = form.Coords[0] || { x: 0, y: 0, z: 30 };
+      form.Coords.push({
+        x: base.x + (Math.random() * 6 - 3),
+        y: base.y + (Math.random() * 6 - 3),
+        z: base.z,
+        Heading: Math.round(Math.random() * 359),
+      });
+      setTimeout(() => send("AdminClose"), 10);
+      setTimeout(() => send("AdminOpen", adminPayload(form)), 80);
+      return true;
+    },
+
+    SavePrices: (body) => {
+      const rows = Array.isArray(body) ? body : [];
+      for (const row of rows) {
+        if (!prices.some((p) => p.Category === row.Category)) {
+          return {
+            Success: false,
+            Message: `Categoria "${row.Category}" não existe.`,
+          };
+        }
+      }
+      for (const row of rows) {
+        const existing = prices.find((p) => p.Category === row.Category);
+        existing.Price = row.Price ?? null;
+        existing.Tiers = row.Tiers ? [...row.Tiers] : null;
+      }
+      return { Success: true, Message: "Preços salvos.", Prices: clone(prices) };
+    },
   };
 
   window.fetch = async (input, init) => {
@@ -174,15 +347,36 @@ if (import.meta.env.DEV && isBrowser()) {
   if (document.body) applyAssets();
   else document.addEventListener("DOMContentLoaded", applyAssets);
 
-  const send = (Action, Payload) =>
-    window.postMessage({ Action, Payload }, "*");
-
   window.nui = {
     send,
     open: () =>
       send("Open", { Logo: "lscustoms.webp", Customs: buildCustoms() }),
     close: () => send("Close"),
     price: (v) => send("Price", v),
+
+    /** Abre o painel de administração (Mecânicas/Preços) */
+    openAdmin: () => send("AdminOpen", adminPayload()),
+
+    /** Fecha o painel de administração */
+    closeAdmin: () => send("AdminClose"),
+
+    /** Abre o painel admin já com uma Mecânica em edição (testa reabertura pós SelectShopBays) */
+    openShop: (id) => {
+      const shop = shops.find((s) => s.Id === Number(id));
+      if (!shop) {
+        console.warn("[mock] mecânica não encontrada:", id);
+        return;
+      }
+      send("AdminOpen", adminPayload(shop));
+    },
+
+    /** Simula ShopUpdated/ShopRemoved/PricesUpdated isolados (outro admin salvando em paralelo) */
+    broadcastShop: (id) => {
+      const shop = shops.find((s) => s.Id === Number(id));
+      if (shop) send("ShopUpdated", clone(shop));
+    },
+    removeShopBroadcast: (id) => send("ShopRemoved", Number(id)),
+    broadcastPrices: () => send("PricesUpdated", clone(prices)),
   };
 
   setTimeout(() => {
@@ -193,6 +387,13 @@ if (import.meta.env.DEV && isBrowser()) {
         "  nui.open()            // abre com Customs de exemplo",
         "  nui.close()           // fecha",
         "  nui.price(12345)      // atualiza o total",
+        "",
+        "  nui.openAdmin()          // abre o painel admin (Mecânicas/Preços)",
+        "  nui.closeAdmin()         // fecha o painel admin",
+        "  nui.openShop(id)         // abre o admin com uma Mecânica em edição (1-3)",
+        "  nui.broadcastShop(id)    // simula outro admin salvando essa Mecânica",
+        "  nui.removeShopBroadcast(id) // simula outro admin excluindo essa Mecânica",
+        "  nui.broadcastPrices()    // simula outro admin salvando Preços",
       ].join("\n"),
       "font-weight:bold",
     );
