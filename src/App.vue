@@ -16,9 +16,9 @@ import Money from "@icons/Money.vue";
 import Exit from "@icons/Exit.vue";
 
 import Dialog from "@components/Dialog.vue";
-import TitleDescription from "@components/TitleDescription.vue";
 import AdminPanel from "@components/AdminPanel.vue";
 import Toasts from "@components/Toasts.vue";
+import Cart from "@components/Cart.vue";
 
 const router = useRouter();
 const settings = useSettingsStore();
@@ -222,33 +222,6 @@ onMounted(() => {
             </Transition>
           </router-view>
         </div>
-        <div class="flex flex-col items-center text-center">
-          <TitleDescription
-            title="Total da compra"
-            description="Veja o valor total de toda a suas seleções"
-          />
-          <div
-            :class="[
-              'mt-6 text-xl font-semibold py-2.5 px-7 bg-from/50 rounded-md group cursor-pointer transition-colors relative',
-              theme.grayscale
-                ? 'hover:bg-white hover:text-from/80'
-                : 'hover:bg-main hover:text-mainText',
-            ]"
-            @click="setPaying(true)"
-          >
-            <p
-              class="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 uppercase transition-opacity opacity-0 group-hover:opacity-100 text-base"
-            >
-              PAGAR
-            </p>
-            <p class="transition-opacity group-hover:opacity-0">
-              <span :class="theme.grayscale ? 'text-white/30' : 'text-main'">{{
-                theme.currency
-              }}</span>
-              {{ formatNumber(settings.price || 0) }}
-            </p>
-          </div>
-        </div>
       </div>
     </Transition>
     <Dialog
@@ -280,6 +253,7 @@ onMounted(() => {
         veículo?
       </p>
     </Dialog>
+    <Cart @pay="setPaying(true)" />
     <AdminPanel />
     <Toasts />
   </div>

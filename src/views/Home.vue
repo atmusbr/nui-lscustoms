@@ -29,7 +29,7 @@ const settings = useSettingsStore();
       <template v-for="(part, key) in catalog" :key="key">
         <div
           v-if="settings.customs[key]"
-          v-tooltip="{ text: part.name, placement: 'right' }"
+          v-tooltip="{ text: part.name, placement: 'top' }"
           class="size-full"
           container="#container"
         >

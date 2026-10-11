@@ -209,9 +209,80 @@ if (import.meta.env.DEV && isBrowser()) {
     },
   });
 
+  let mockCustoms = null;
+  const calculateMockPrice = (customs) => {
+    let total = 0;
+    const addIfChanged = (current, original) => {
+      if (
+        current &&
+        original &&
+        JSON.stringify(current.Selected) !== JSON.stringify(original.Selected)
+      )
+        total += Number(current.Price) || 0;
+    };
+
+    // O snapshot original fica embutido no mock para simular o total vindo do Lua.
+    // Como o frontend recebe o mesmo objeto, guardamos a primeira versão antes
+    // das alterações para comparar apenas o que será cobrado.
+    for (const [key, current] of Object.entries(customs || {})) {
+      if (key === "Respray" || key === "Wheels" || key === "VehicleExtras")
+        continue;
+      const original = mockOriginalCustoms?.[key];
+      if (original) addIfChanged(current, original);
+    }
+    for (const [group, entries] of Object.entries({
+      Respray: customs?.Respray,
+      Wheels: customs?.Wheels,
+      VehicleExtras: customs?.VehicleExtras,
+    })) {
+      for (const [key, current] of Object.entries(entries || {})) {
+        const original = mockOriginalCustoms?.[group]?.[key];
+        if (original) addIfChanged(current, original);
+      }
+    }
+    return total;
+  };
+  let mockOriginalCustoms = null;
+
   const callbacks = {
     Theme: () => getTheme(),
-    Apply: (b) => (console.log("[mock] Apply", b), {}),
+    Apply: (b) => {
+      console.log("[mock] Apply", b);
+      if (!mockCustoms || !b?.Index) return {};
+
+      const target =
+        b.Index === "Respray" || b.Index === "Wheels"
+          ? mockCustoms[b.Index]?.[b.Category]
+          : b.Index === "VehicleExtras"
+            ? mockCustoms.VehicleExtras?.[b.Item]
+            : mockCustoms[b.Index];
+      if (target) {
+        if (b.Index === "Respray") {
+          target.Selected =
+            b.Type !== undefined
+              ? { Type: b.Type, Color: b.Color }
+              : b.Color;
+        } else if (b.Index === "Wheels") {
+          target.Selected =
+            b.Color !== undefined
+              ? b.Color
+              : b.Enable !== undefined
+                ? b.Enable
+                : b.Item;
+        } else if (b.Index === "VehicleExtras") {
+          target.Selected = b.Enable;
+        } else if (b.Index === "Neons" || b.Index === "Xenons") {
+          if (b.Type === "Toggle") target.Selected.Enable = b.Enable;
+          if (b.Type === "Color") target.Selected.Color = b.Color;
+        } else if (b.Index === "Turbo") {
+          target.Selected = b.Enable ? 1 : 0;
+        } else {
+          target.Selected = b.Item;
+        }
+      }
+      send("Price", calculateMockPrice(mockCustoms));
+      return {};
+    },
     Save: () => (console.log("[mock] Save"), true),
     Camera: () => ({}),
     Close: () => ({}),
@@ -349,8 +420,12 @@ if (import.meta.env.DEV && isBrowser()) {
 
   window.nui = {
     send,
-    open: () =>
-      send("Open", { Logo: "lscustoms.webp", Customs: buildCustoms() }),
+    open: () => {
+      mockCustoms = buildCustoms();
+      mockOriginalCustoms = clone(mockCustoms);
+      send("Open", { Logo: "lscustoms.webp", Customs: clone(mockCustoms) });
+      setTimeout(() => send("Price", calculateMockPrice(mockCustoms)), 0);
+    },
     close: () => send("Close"),
     price: (v) => send("Price", v),
 

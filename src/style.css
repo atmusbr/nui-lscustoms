@@ -172,6 +172,58 @@ body {
   opacity: 0;
 }
 
+/* Carrinho: abertura, entrada/saída dos itens e reorganização da lista. */
+.cart-collapse-shell {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateY(-0.5rem);
+  transition:
+    grid-template-rows 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.2s ease,
+    transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.cart-collapse-shell-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: translateY(0);
+}
+.cart-collapse-content {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.cart-item-move,
+.cart-item-enter-active,
+.cart-item-leave-active {
+  transition:
+    opacity 0.16s ease,
+    transform 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.cart-item-enter-from {
+  opacity: 0;
+  transform: scale(0.98);
+}
+.cart-item-leave-to {
+  opacity: 0;
+  transform: scale(0.98);
+}
+
+.cart-total-enter-active,
+.cart-total-leave-active {
+  transition:
+    opacity 0.16s ease,
+    transform 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.cart-total-enter-from {
+  opacity: 0;
+  transform: translateY(0.25rem);
+}
+.cart-total-leave-to {
+  opacity: 0;
+  transform: translateY(-0.25rem);
+}
+
 @keyframes stagger-in {
   0% {
     opacity: 0;
