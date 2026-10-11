@@ -185,6 +185,7 @@ if (import.meta.env.DEV && isBrowser()) {
         Selected: { Type: 0, Color: [30, 40, 200] },
         Price: 1000,
       },
+      ChameleonColour: { Selected: -1, Installed: -1, Price: 5000 },
       PearlescentColour: { Selected: 27, Installed: 0, Price: 1000 },
       WheelColour: { Selected: 0, Installed: 0, Price: 1000 },
       DashboardColour: { Selected: 64, Installed: 0, Price: 1000 },

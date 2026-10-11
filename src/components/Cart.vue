@@ -7,7 +7,7 @@ import { useSettingsStore } from "@stores/settings";
 import { theme } from "@stores/theme";
 import catalog from "@data/catalog";
 import wheels from "@data/wheels";
-import { resprayCategories } from "@data/respray";
+import { chameleonPaints, resprayCategories } from "@data/respray";
 
 import ShoppingCart01 from "@icons/ShoppingCart01.vue";
 import Remove from "@icons/Remove.vue";
@@ -51,6 +51,15 @@ const makeItem = ({ key, name, detail, price, payloads }) => ({
   price: Number(price) || 0,
   payloads: payloads.filter(Boolean),
 });
+
+const getResprayPrice = (category, entry, respray) => {
+  const selectedType = entry?.Selected?.Type;
+  const isChameleon =
+    (category === "PrimaryColour" || category === "SecondaryColour") &&
+    chameleonPaints.some((paint) => paint.id === selectedType);
+
+  return getPrice(isChameleon ? respray?.ChameleonColour : entry);
+};
 
 const cartItems = computed(() => {
   const selected = settings.customs || {};
@@ -97,6 +106,10 @@ const cartItems = computed(() => {
   }
 
   for (const [category, current] of Object.entries(selected.Respray || {})) {
+    // ChameleonColour is a derived UI state; the actual saved changes are the
+    // primary and secondary colour entries, just like the Lua Calculate flow.
+    if (category === "ChameleonColour") continue;
+
     const original = installed.Respray?.[category];
     if (!current || !original || equal(current.Selected, original.Selected))
       continue;
@@ -107,7 +120,7 @@ const cartItems = computed(() => {
         key: `Respray-${category}`,
         name: "Pintura",
         detail: resprayCategories[category]?.name || category,
-        price: getPrice(current),
+        price: getResprayPrice(category, current, selected.Respray),
         payloads: [
           {
             Index: "Respray",

@@ -2,9 +2,10 @@
 import { computed, watchEffect } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useSettingsStore } from "@stores/settings";
-import { resprayCategories } from "@data/respray";
+import { chameleonPaints, resprayCategories } from "@data/respray";
 import PageTitle from "@components/PageTitle.vue";
 import TabButton from "@components/TabButton.vue";
+import Chameleon from "@views/Chameleon.vue";
 import Custom from "@views/Custom.vue";
 import Colors from "@views/Colors.vue";
 
@@ -29,18 +30,36 @@ watchEffect(() => {
 
 const resprayCategory = resprayCategories[category];
 const selected = settings.customs.Respray && settings.customs.Respray[category];
+const isChameleon = () =>
+  typeof selected?.Selected === "object" &&
+  chameleonPaints.some((paint) => paint.id === selected.Selected.Type);
 
 selected || router.push({ name: "Respray" });
 
 const setType = (type) => {
   "object" == typeof selected.Selected &&
     ((selected.Selected.Type = type),
+    settings.customs.Respray.ChameleonColour &&
+      (settings.customs.Respray.ChameleonColour.Selected = -1),
     settings.apply({
       Index: "Respray",
       Category: category,
       Type: selected.Selected.Type,
       Color: selected.Selected.Color,
     }));
+};
+
+const setChameleon = () => {
+  if (!isChameleon()) {
+    const paint = chameleonPaints[0];
+    selected.Selected.Type = paint.id;
+    settings.apply({
+      Index: "Respray",
+      Category: category,
+      Type: selected.Selected.Type,
+      Color: selected.Selected.Color,
+    });
+  }
 };
 </script>
 
@@ -78,9 +97,15 @@ const setType = (type) => {
           label="Metálico"
           @click="setType(0)"
         />
+        <TabButton
+          :active="isChameleon()"
+          label="Camaleão"
+          @click="setChameleon"
+        />
       </div>
+      <Chameleon v-if="isChameleon()" :from="category" />
       <Custom
-        v-if="'object' == typeof selected.Selected"
+        v-else-if="'object' == typeof selected.Selected"
         :color="selected.Selected.Color"
         :from="category"
         :typeId="resprayCategory.id"

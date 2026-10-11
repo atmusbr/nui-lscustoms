@@ -21,7 +21,7 @@ const select = () => {
   <div class="flex items-center gap-2 w-full pl-1">
     <div
       class="w-6 h-6 min-w-6 min-h-6 rounded ring-1 ring-offset-2 ring-offset-from/50 ring-white/20"
-      :style="{ backgroundColor: backgroundColor }"
+      :style="{ background: backgroundColor }"
     />
     <button
       :class="[
