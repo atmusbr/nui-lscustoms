@@ -33,6 +33,16 @@ const restoreInPlace = (target, source) => {
 
   Object.assign(target, clone(source));
 };
+const getPrice = (entry) => {
+  const price = entry?.Price;
+  if (price === null || price === undefined) return 0;
+  if (typeof price !== "object") return Number(price) || 0;
+
+  const selected = Number(entry.Selected);
+  if (!Number.isFinite(selected) || selected < 0) return 0;
+
+  return Number(price[selected] ?? price[selected + 1]) || 0;
+};
 
 const makeItem = ({ key, name, detail, price, payloads }) => ({
   key,
@@ -80,7 +90,7 @@ const cartItems = computed(() => {
       makeItem({
         key,
         name: entry.name,
-        price: current.Price,
+        price: getPrice(current),
         payloads,
       }),
     );
@@ -97,7 +107,7 @@ const cartItems = computed(() => {
         key: `Respray-${category}`,
         name: "Pintura",
         detail: resprayCategories[category]?.name || category,
-        price: current.Price,
+        price: getPrice(current),
         payloads: [
           {
             Index: "Respray",
@@ -133,7 +143,7 @@ const cartItems = computed(() => {
         key: `Wheels-${category}`,
         name: "Rodas",
         detail: wheels[category]?.name || category,
-        price: current.Price,
+        price: getPrice(current),
         payloads: [payload],
       }),
     );
@@ -151,7 +161,7 @@ const cartItems = computed(() => {
         key: `VehicleExtras-${index}`,
         name: "Extra do veículo",
         detail: `Extra ${index}`,
-        price: current.Price,
+        price: getPrice(current),
         payloads: [
           { Index: "VehicleExtras", Item: index, Enable: original.Selected },
         ],

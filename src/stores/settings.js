@@ -17,6 +17,7 @@ export const useSettingsStore = defineStore("settings", () => {
   const camera = ref(false);
   const leaving = ref(false);
   const price = ref(0);
+  const homeScrollTop = ref(0);
   const currentCustoms = ref({});
   const customs = ref({});
 
@@ -26,6 +27,7 @@ export const useSettingsStore = defineStore("settings", () => {
     camera.value = false;
     leaving.value = false;
     price.value = 0;
+    homeScrollTop.value = 0;
     customs.value = {};
   };
 
@@ -34,6 +36,7 @@ export const useSettingsStore = defineStore("settings", () => {
     camera,
     leaving,
     price,
+    homeScrollTop,
     currentCustoms,
     customs,
     defaultRgb: [255, 255, 255],

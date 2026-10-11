@@ -1,4 +1,6 @@
 <script setup>
+import { nextTick, onBeforeUnmount, onMounted, ref } from "vue";
+
 import { useSettingsStore } from "@stores/settings";
 import { theme } from "@stores/theme";
 import catalog from "@data/catalog";
@@ -6,6 +8,17 @@ import Item from "@components/Item.vue";
 import Info from "@icons/Info.vue";
 
 const settings = useSettingsStore();
+const categoryList = ref(null);
+
+onMounted(() => {
+  nextTick(() => {
+    if (categoryList.value) categoryList.value.scrollTop = settings.homeScrollTop;
+  });
+});
+
+onBeforeUnmount(() => {
+  if (categoryList.value) settings.homeScrollTop = categoryList.value.scrollTop;
+});
 </script>
 
 <template>
@@ -24,6 +37,7 @@ const settings = useSettingsStore();
       </p>
     </div>
     <div
+      ref="categoryList"
       class="flex-1 w-full overflow-hidden overflow-y-auto scrollbar-hide grid grid-cols-3 auto-rows-min gap-3"
     >
       <template v-for="(part, key) in catalog" :key="key">
