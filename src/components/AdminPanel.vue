@@ -15,7 +15,7 @@ import { theme } from "@stores/theme";
 import { admin, upsertShop, removeShopLocal } from "@stores/admin";
 import { useNuiEvent } from "@composables/useNuiEvent";
 import { useKeyboard } from "@composables/useKeyboard";
-import Creative from "@icons/Creative.vue";
+import Scribble from "@icons/Scribble.vue";
 import ShopsScreen from "@components/ShopsScreen.vue";
 import PricesScreen from "@components/PricesScreen.vue";
 
@@ -72,86 +72,63 @@ onMounted(() => {
 </script>
 
 <template>
-  <div
-    :class="[
-      'absolute inset-0 size-full flex items-center justify-center',
-      admin.isOpen ? 'pointer-events-auto' : 'pointer-events-none',
-    ]"
-  >
+  <div :class="[
+    'absolute inset-0 size-full flex items-center justify-center',
+    admin.isOpen ? 'pointer-events-auto' : 'pointer-events-none',
+  ]">
     <Transition name="fade">
       <!-- bg-full (diagonal, cheio nas duas pontas) — não bg-default: aqui `default` é o
       gradiente horizontal pensado pro menu do jogador ancorado à esquerda, errado atrás
       de um card centralizado como este. -->
-      <div
-        v-if="admin.isOpen"
-        class="absolute z-0 top-0 left-0 size-full bg-full pointer-events-none"
-      >
+      <div v-if="admin.isOpen" class="absolute z-0 top-0 left-0 size-full bg-full pointer-events-none">
         <div class="opacity-50">
-          <Creative
-            :class="[
-              'absolute -top-[25rem] -left-[17.5rem] w-[50rem] h-[50rem] opacity-5',
-              theme.grayscale ? 'text-white' : 'text-main',
-            ]"
-          />
-          <div
-            :class="[
-              'absolute -top-[34.5rem] -left-[30rem] w-[60rem] h-[60rem] opacity-40',
-              theme.grayscale
-                ? 'bg-shadow-circle-grayscale'
-                : 'bg-shadow-circle',
-            ]"
-          />
-          <Creative
-            :class="[
-              'absolute -top-[29.5rem] -left-[25rem] w-[50rem] h-[50rem]',
-              theme.grayscale ? 'text-white opacity-50' : 'text-main',
-            ]"
-          />
-          <div
-            :class="[
-              'absolute -top-[17.5rem] -left-[15.5rem] w-[60rem] h-[60rem] opacity-20',
-              theme.grayscale
-                ? 'bg-shadow-circle-grayscale'
-                : 'bg-shadow-circle',
-            ]"
-          />
-          <Creative
-            :class="[
-              'absolute -bottom-[14.5rem] -right-[12rem] w-[50rem] h-[50rem] opacity-5',
-              theme.grayscale ? 'text-white' : 'text-main',
-            ]"
-          />
-          <div
-            :class="[
-              'absolute -bottom-[15rem] -right-[8.25rem] w-[46rem] h-[45rem] opacity-40',
-              theme.grayscale
-                ? 'bg-shadow-circle-grayscale'
-                : 'bg-shadow-circle',
-            ]"
-          />
-          <Creative
-            :class="[
-              'absolute -bottom-[12.5rem] -right-[5.75rem] w-[36rem] h-[35rem]',
-              theme.grayscale ? 'text-white opacity-50' : 'text-main',
-            ]"
-          />
-          <div
-            :class="[
-              'absolute -bottom-[20.5rem] -right-[17.5rem] w-[60rem] h-[60rem] opacity-20',
-              theme.grayscale
-                ? 'bg-shadow-circle-grayscale'
-                : 'bg-shadow-circle',
-            ]"
-          />
+          <Scribble :class="[
+            'absolute -top-[25rem] -left-[17.5rem] w-[50rem] h-[50rem] opacity-5',
+            theme.grayscale ? 'text-white' : 'text-main',
+          ]" />
+          <div :class="[
+            'absolute -top-[34.5rem] -left-[30rem] w-[60rem] h-[60rem] opacity-40',
+            theme.grayscale
+              ? 'bg-shadow-circle-grayscale'
+              : 'bg-shadow-circle',
+          ]" />
+          <Scribble :class="[
+            'absolute -top-[29.5rem] -left-[25rem] w-[50rem] h-[50rem]',
+            theme.grayscale ? 'text-white opacity-50' : 'text-main',
+          ]" />
+          <div :class="[
+            'absolute -top-[17.5rem] -left-[15.5rem] w-[60rem] h-[60rem] opacity-20',
+            theme.grayscale
+              ? 'bg-shadow-circle-grayscale'
+              : 'bg-shadow-circle',
+          ]" />
+          <Scribble :class="[
+            'absolute -bottom-[14.5rem] -right-[12rem] w-[50rem] h-[50rem] opacity-5',
+            theme.grayscale ? 'text-white' : 'text-main',
+          ]" />
+          <div :class="[
+            'absolute -bottom-[15rem] -right-[8.25rem] w-[46rem] h-[45rem] opacity-40',
+            theme.grayscale
+              ? 'bg-shadow-circle-grayscale'
+              : 'bg-shadow-circle',
+          ]" />
+          <Scribble :class="[
+            'absolute -bottom-[12.5rem] -right-[5.75rem] w-[36rem] h-[35rem]',
+            theme.grayscale ? 'text-white opacity-50' : 'text-main',
+          ]" />
+          <div :class="[
+            'absolute -bottom-[20.5rem] -right-[17.5rem] w-[60rem] h-[60rem] opacity-20',
+            theme.grayscale
+              ? 'bg-shadow-circle-grayscale'
+              : 'bg-shadow-circle',
+          ]" />
         </div>
       </div>
     </Transition>
 
     <Transition name="zoom">
-      <div
-        v-if="admin.isOpen"
-        class="relative w-[87rem] h-[51rem] rounded-2xl p-10 flex items-stretch gap-10 bg-from/90 ring-1 ring-white/10"
-      >
+      <div v-if="admin.isOpen"
+        class="relative w-[87rem] h-[51rem] rounded-2xl p-10 flex items-stretch gap-10 bg-from/90 ring-1 ring-white/10">
         <ShopsScreen v-if="admin.screen === 'shops'" />
         <PricesScreen v-else />
       </div>
