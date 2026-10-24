@@ -9,6 +9,7 @@ import { useNuiEvent } from "@composables/useNuiEvent";
 import { useKeyboard } from "@composables/useKeyboard";
 
 import { useSettingsStore } from "@stores/settings";
+import { admin } from "@stores/admin";
 import { theme } from "@stores/theme";
 
 import Scribble from "@icons/Scribble.vue";
@@ -54,6 +55,10 @@ const onLeave = () => {
 };
 
 useNuiEvent("Open", (data) => {
+  if (admin.isOpen) {
+    admin.isOpen = false;
+    fetchNui("AdminClose", {});
+  }
   router.push({ name: "Home" });
   const { Logo, Customs } = data;
   logo.value = Logo;

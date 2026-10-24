@@ -12,6 +12,7 @@ import { onMounted } from "vue";
 import registerTheme from "@utils/registerTheme";
 import fetchNui from "@utils/fetchNui";
 import { theme } from "@stores/theme";
+import { useSettingsStore } from "@stores/settings";
 import { admin, upsertShop, removeShopLocal } from "@stores/admin";
 import { useNuiEvent } from "@composables/useNuiEvent";
 import { useKeyboard } from "@composables/useKeyboard";
@@ -19,7 +20,13 @@ import Scribble from "@icons/Scribble.vue";
 import ShopsScreen from "@components/ShopsScreen.vue";
 import PricesScreen from "@components/PricesScreen.vue";
 
+const settings = useSettingsStore();
+
 useNuiEvent("AdminOpen", (payload) => {
+  if (settings.display) {
+    settings.display = false;
+    fetchNui("Close", {});
+  }
   admin.shops = payload?.Shops || [];
   admin.prices = payload?.Prices || [];
   admin.pendingShopForm = null;
