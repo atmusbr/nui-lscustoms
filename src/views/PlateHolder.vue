@@ -29,7 +29,7 @@ const select = (plate) => {
   <div class="flex flex-col items-stretch gap-6 h-full">
     <PageTitle :heading="data.name" />
     <div
-      class="flex-1 w-full overflow-hidden overflow-y-auto scrollbar-hide grid grid-cols-3 auto-rows-min gap-3"
+      class="stagger flex-1 w-full overflow-hidden overflow-y-auto scrollbar-hide grid grid-cols-3 auto-rows-min gap-3"
     >
       <Item
         v-for="(plate, index) in plates"

@@ -27,6 +27,8 @@ export default {
         main: "rgb(var(--main))",
         mainText: "rgb(var(--mainText))",
         mainHover: "rgb(var(--mainHover))",
+        accept: "rgb(var(--accept-background))",
+        acceptText: "rgb(var(--accept-letter))",
         from: "rgb(var(--from))",
         to: "rgb(var(--to))",
       },

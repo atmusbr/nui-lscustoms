@@ -119,7 +119,7 @@ const setItem = (index) => {
     </template>
     <div
       v-else-if="'Amount' in customs"
-      class="flex-1 w-full overflow-hidden overflow-y-auto scrollbar-hide grid grid-cols-3 auto-rows-min gap-3"
+      class="stagger flex-1 w-full overflow-hidden overflow-y-auto scrollbar-hide grid grid-cols-3 auto-rows-min gap-3"
     >
       <Item
         v-for="number in customs ? customs.Amount : 0"

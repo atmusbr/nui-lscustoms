@@ -29,7 +29,7 @@ const onSelect = (color) => {
 
 <template>
   <div
-    class="flex-1 overflow-hidden overflow-y-auto scrollbar-hide flex flex-col items-center text-center gap-2"
+    class="stagger flex-1 overflow-hidden overflow-y-auto scrollbar-hide flex flex-col items-center text-center gap-2"
   >
     <ItemColor
       v-for="color in paintColors"

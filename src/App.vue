@@ -107,6 +107,8 @@ onMounted(() => {
       default: "#5865f2",
     },
     mainText: { rgb: true, default: "#ffffff" },
+    "accept-background": { rgb: true, default: "#3fa466" },
+    "accept-letter": { rgb: true, default: "#dcffe9" },
     shadow: { variable: "shadow", default: true },
     currency: { variable: "currency", default: "$" },
   });

@@ -15,15 +15,15 @@ const props = defineProps({
 <template>
   <div
     :class="[
-      'flex flex-col items-center justify-center rounded w-full aspect-[2/2.4] transition-colors overflow-hidden relative p-3 cursor-pointer text-center',
+      'flex flex-col items-center justify-center rounded-md w-full aspect-[2/2.4] transition-all duration-200 overflow-hidden relative p-3 cursor-pointer text-center ring-1 ring-transparent',
       active
         ? theme.grayscale
-          ? 'bg-white text-from/80'
-          : 'bg-main text-mainText/80'
+          ? 'bg-white text-from/80 ring-white/20 shadow-sm'
+          : 'bg-main text-mainText/80 ring-main/30 shadow-sm'
         : 'bg-from/50 text-white/30 group ' +
           (theme.grayscale
-            ? 'hover:bg-white hover:text-from/80'
-            : 'hover:bg-main hover:text-mainText/80'),
+            ? 'hover:bg-white hover:text-from/80 hover:ring-white/15'
+            : 'hover:bg-main hover:text-mainText/80 hover:ring-main/20'),
     ]"
   >
     <div

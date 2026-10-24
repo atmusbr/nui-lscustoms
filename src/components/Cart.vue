@@ -11,8 +11,6 @@ import { chameleonPaints, resprayCategories } from "@data/respray";
 
 import ShoppingCart01 from "@icons/ShoppingCart01.vue";
 import Remove from "@icons/Remove.vue";
-import Down from "@icons/Down.vue";
-import Up from "@icons/Up.vue";
 import NoModifications from "@icons/NoModifications.vue";
 
 const emit = defineEmits(["pay"]);
@@ -271,28 +269,28 @@ const remove = async (item) => {
     <section
       v-if="settings.display"
       :class="[
-        'absolute right-14 bottom-10 z-40 w-80 max-w-[calc(100vw-2rem)] overflow-hidden rounded-md bg-from/70 transition-[border-color,box-shadow] duration-200',
-        cartItems.length ? 'border border-main/30 shadow-lg' : 'border border-white/5',
+        'absolute right-14 bottom-10 z-40 w-80 max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl bg-from/80 shadow-sm ring-1 ring-white/10',
       ]"
     >
-      <header class="flex items-center gap-2 border-b border-white/10 px-5 py-4">
-        <div class="flex items-center gap-2">
+      <header
+        class="w-full flex items-center justify-between gap-2 border-b border-white/5 px-5 py-4 text-sm font-extrabold uppercase tracking-wide transition-colors hover:bg-white/5"
+      >
+        <div class="flex items-center gap-2.5">
           <ShoppingCart01
-            :class="theme.grayscale ? 'text-white/70' : 'text-main'"
-            class="size-4"
+            :class="theme.grayscale ? 'text-white' : 'text-main'"
+            class="size-5 min-w-max"
           />
-          <p class="text-sm font-extrabold tracking-wide">CARRINHO</p>
+          <p>CARRINHO</p>
         </div>
         <button
           type="button"
-          class="ml-auto rounded p-1 text-white/45 transition-colors hover:bg-white/10 hover:text-white"
+          class="rounded p-0.5 text-white/40 transition-colors hover:text-white/70"
           :aria-expanded="expanded"
           aria-label="Alternar itens do carrinho"
           title="Alternar itens do carrinho"
           @click="expanded = !expanded"
         >
-          <Down v-if="expanded" class="size-3.5" />
-          <Up v-else class="size-3.5" />
+          <span :class="['transition-transform', expanded ? 'rotate-180' : '']">▾</span>
         </button>
       </header>
 
@@ -303,7 +301,7 @@ const remove = async (item) => {
         ]"
       >
         <div class="cart-collapse-content">
-          <div ref="listRef" class="h-64 overflow-y-auto scrollbar-hide">
+          <div ref="listRef" class="h-64 overflow-y-auto px-5 pb-4 scrollbar-hide">
             <Transition name="fade-fast" mode="out-in">
               <p
                 v-if="!cartItems.length"
@@ -318,16 +316,16 @@ const remove = async (item) => {
                 name="cart-item"
                 tag="ul"
                 key="items"
-                class="divide-y divide-white/10"
+                class="flex flex-col gap-3"
               >
                 <li
                   v-for="item in orderedItems"
                   :key="item.key"
-                  class="flex items-center gap-3 px-5 py-3"
+                  class="flex items-center justify-between gap-3"
                 >
                   <div class="min-w-0 flex-1">
-                    <p class="truncate text-sm font-semibold">{{ item.name }}</p>
-                    <p v-if="item.detail" class="truncate text-xs text-white/45">
+                    <p class="truncate text-sm font-bold">{{ item.name }}</p>
+                    <p v-if="item.detail" class="truncate text-xs text-white/40">
                       {{ item.detail }}
                     </p>
                   </div>
@@ -350,9 +348,9 @@ const remove = async (item) => {
         </div>
       </div>
 
-      <footer class="flex items-end justify-between border-t border-white/10 px-5 py-4">
+      <footer class="flex items-center justify-between gap-4 border-t border-white/5 bg-black/10 px-5 py-4">
         <div>
-          <p class="text-[0.6rem] uppercase tracking-[0.18em] text-white/35">Total</p>
+          <p class="text-[0.65rem] uppercase tracking-widest text-white/40">Total</p>
           <Transition name="cart-total" mode="out-in">
             <p :key="settings.price" class="text-lg font-extrabold">
               {{ theme.currency }}{{ formatNumber(settings.price || 0) }}
@@ -363,10 +361,10 @@ const remove = async (item) => {
           type="button"
           :disabled="!cartItems.length"
           :class="[
-            'rounded-md px-4 py-2 text-xs font-extrabold shadow-sm transition-[background-color,box-shadow,transform] duration-200 hover:-translate-y-0.5',
+            'rounded-lg px-4 py-2.5 text-xs font-bold uppercase tracking-wide transition-colors',
             theme.grayscale
-              ? 'bg-white text-from/80 hover:bg-neutral-300 disabled:bg-white/30 disabled:text-white/50'
-              : 'bg-main text-mainText hover:bg-mainHover disabled:bg-main/30 disabled:text-white/40',
+              ? 'bg-white text-from hover:bg-neutral-300 disabled:bg-white/50'
+              : 'bg-accept text-acceptText hover:bg-accept/80 disabled:bg-accept/50',
           ]"
           @click="emit('pay')"
         >

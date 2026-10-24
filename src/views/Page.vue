@@ -30,10 +30,10 @@ const select = (item) => {
 </script>
 
 <template>
-  <div class="flex flex-col items-stretch gap-6 h-full">
+  <div class="flex flex-col items-stretch gap-5 h-full">
     <PageTitle :heading="entry.name" />
     <div
-      class="flex-1 w-full overflow-hidden overflow-y-auto scrollbar-hide grid grid-cols-3 auto-rows-min gap-3"
+      class="stagger flex-1 w-full overflow-hidden overflow-y-auto scrollbar-hide grid grid-cols-3 auto-rows-min gap-3.5"
     >
       <Item
         v-if="

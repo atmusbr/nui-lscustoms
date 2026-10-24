@@ -28,7 +28,7 @@ const onSelect = (paint) => {
 
 <template>
   <div
-    class="flex-1 overflow-hidden overflow-y-auto scrollbar-hide flex flex-col items-center text-center gap-2 mt-3"
+    class="stagger flex-1 overflow-hidden overflow-y-auto scrollbar-hide flex flex-col items-center text-center gap-2 mt-3"
   >
     <ItemColor
       v-for="paint in chameleonPaints"

@@ -128,7 +128,7 @@ onMounted(() => {
 
     <Transition name="zoom">
       <div v-if="admin.isOpen"
-        class="relative w-[87rem] h-[51rem] rounded-2xl p-10 flex items-stretch gap-10 bg-from/90 ring-1 ring-white/10">
+        class="relative h-[58rem] max-h-[calc(100vh-3rem)] w-[100rem] max-w-[calc(100vw-3rem)] overflow-hidden rounded-2xl bg-from/90 p-10 ring-1 ring-white/10">
         <ShopsScreen v-if="admin.screen === 'shops'" />
         <PricesScreen v-else />
       </div>

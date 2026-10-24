@@ -24,7 +24,7 @@ onBeforeUnmount(() => {
 <template>
   <div class="flex flex-col gap-6">
     <div
-      class="w-full text-xs py-3 px-7 bg-from/50 rounded-md flex items-center gap-4"
+      class="w-full min-h-12 text-xs py-3 px-6 bg-from/50 rounded-lg ring-1 ring-white/5 flex items-center gap-4"
     >
       <Info
         :class="[
@@ -38,7 +38,7 @@ onBeforeUnmount(() => {
     </div>
     <div
       ref="categoryList"
-      class="flex-1 w-full overflow-hidden overflow-y-auto scrollbar-hide grid grid-cols-3 auto-rows-min gap-3"
+      class="stagger flex-1 w-full overflow-hidden overflow-y-auto scrollbar-hide grid grid-cols-3 auto-rows-min gap-3.5"
     >
       <template v-for="(part, key) in catalog" :key="key">
         <div
@@ -47,7 +47,7 @@ onBeforeUnmount(() => {
           class="size-full"
           container="#container"
         >
-          <router-link :to="{ name: part.route }" class="rounded">
+          <router-link :to="{ name: part.route }" class="rounded-md">
             <Item :icon="part.icon" />
           </router-link>
         </div>
