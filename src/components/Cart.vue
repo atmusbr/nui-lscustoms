@@ -73,7 +73,9 @@ const cartItems = computed(() => {
       continue;
 
     const payloads = [];
-    if (key === "Turbo") {
+    if (key === "AirSuspension") {
+      payloads.push({ Index: key, Value: original.Selected });
+    } else if (key === "Turbo") {
       payloads.push({ Index: key, Enable: !!original.Selected });
     } else if (key === "Neons" || key === "Xenons") {
       if (typeof original.Selected === "object") {
@@ -145,6 +147,8 @@ const cartItems = computed(() => {
       Category: category,
       ...(category === "TyreSmoke"
         ? { Color: original.Selected }
+        : /^(Camber|Offset)/.test(category)
+          ? { Value: original.Selected }
         : category === "CustomTyres"
           ? { Enable: !!original.Selected }
           : { Item: original.Selected }),

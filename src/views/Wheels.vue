@@ -7,12 +7,12 @@ const settings = useSettingsStore();
 const list = {};
 
 for (const [key, value] of Object.entries(wheels)) {
+  if (key === "CamberRear" || key === "OffsetRear") continue;
   const wheel = settings.customs.Wheels[key];
   if (
     (settings.customs.Wheels &&
       wheel &&
-      "Amount" in wheel &&
-      wheel.Amount > 0) ||
+      (("Amount" in wheel && wheel.Amount > 0) || /^(Camber|Offset)/.test(key))) ||
     key === "TyreSmoke" ||
     key === "CustomTyres"
   ) {

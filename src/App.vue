@@ -220,10 +220,11 @@ onMounted(() => {
           />
         </div>
         <div class="flex-1 relative w-full overflow-hidden">
-          <router-view v-slot="{ Component }">
+          <router-view v-slot="{ Component, route }">
             <Transition name="fade">
               <component
                 :is="Component"
+                :key="route.fullPath"
                 class="absolute top-0 left-0 size-full"
               />
             </Transition>

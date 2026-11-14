@@ -41,12 +41,16 @@ import FuelTank from "@icons/FuelTank.vue";
 import Roof from "@icons/Roof.vue";
 import Turbo from "@icons/Turbo.vue";
 import SuspensionUpgrade from "@icons/SuspensionUpgrade.vue";
+import AirSuspension from "@icons/AirSuspension.vue";
 import TransmissionUpgrade from "@icons/TransmissionUpgrade.vue";
 import ShieldingUpgrade from "@icons/ShieldingUpgrade.vue";
 import EngineUpgrade from "@icons/EngineUpgrade.vue";
 import BrakeUpgrade from "@icons/BrakeUpgrade.vue";
 import SteeringWheel from "@icons/SteeringWheel.vue";
 import Xenons from "@icons/Xenons.vue";
+import Pops from "@icons/Pops.vue";
+import Wastegate from "@icons/Wastegate.vue";
+import Purge from "@icons/Purge.vue";
 
 /**
  * Catálogo de peças/categorias do LS Customs. A ordem das chaves define a ordem
@@ -54,6 +58,9 @@ import Xenons from "@icons/Xenons.vue";
  * Respray/WindowTint/Neons). `route` casa com o nome da rota.
  */
 export default {
+  Pops: { id: -10, name: "Pops e antilag", route: "Pops", icon: markRaw(Pops) },
+  Wastegate: { id: -11, name: "Wastegate", route: "Wastegate", icon: markRaw(Wastegate) },
+  Purge: { id: -12, name: "Purgador", route: "Purge", icon: markRaw(Purge) },
   TrimA: { id: 27, name: "Acabamento A", route: "TrimA", icon: markRaw(TrimA) },
   TrimB: { id: 44, name: "Acabamento B", route: "TrimB", icon: markRaw(TrimB) },
   Livery: { id: 48, name: "Adesivo", route: "Livery", icon: markRaw(Livery) },
@@ -219,6 +226,12 @@ export default {
     name: "Upgrade da Suspensão",
     route: "SuspensionUpgrade",
     icon: markRaw(SuspensionUpgrade),
+  },
+  AirSuspension: {
+    id: -4,
+    name: "Suspensão a ar",
+    route: "AirSuspension",
+    icon: markRaw(AirSuspension),
   },
   TransmissionUpgrade: {
     id: 13,

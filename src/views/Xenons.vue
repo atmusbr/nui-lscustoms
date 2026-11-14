@@ -1,14 +1,19 @@
 <script setup>
 import { useSettingsStore } from "@stores/settings";
+import { ref } from "vue";
 import theme from "@stores/theme";
 import { formatNumber } from "@utils/formatNumber";
 import catalog from "@data/catalog";
 import PageTitle from "@components/PageTitle.vue";
 import TabButton from "@components/TabButton.vue";
+import ButtonColor from "@components/picker/ButtonColor.vue";
 
 const settings = useSettingsStore();
 const part = catalog.Xenons;
 const item = settings.customs.Xenons;
+const colorTab = ref(Array.isArray(item.Selected.Color) ? "rgb" : "preset");
+const lastPreset = ref(typeof item.Selected.Color === "number" ? item.Selected.Color : -1);
+const lastRgb = ref(Array.isArray(item.Selected.Color) ? [...item.Selected.Color] : [255, 255, 255]);
 
 const colors = [
   { code: -1, name: "Padrão", color: "#FFFFFF" },
@@ -30,13 +35,18 @@ const colors = [
 const toggle = (enable) => {
   if (item.Selected.Enable !== enable) {
     item.Selected.Enable = enable;
+    if (!enable) {
+      item.Selected.Color = Array.isArray(item.Installed.Color)
+        ? [...item.Installed.Color]
+        : item.Installed.Color;
+    }
     settings.apply({
       Index: "Xenons",
       Type: "Toggle",
       Enable: enable,
     });
     if (enable) {
-      item.Selected.Color = item.Selected.Color || -1;
+      item.Selected.Color = item.Selected.Color ?? -1;
       settings.apply({
         Index: "Xenons",
         Type: "Color",
@@ -47,6 +57,7 @@ const toggle = (enable) => {
 };
 
 const select = (code) => {
+  lastPreset.value = code;
   if (item.Selected.Color !== code) {
     item.Selected.Color = code;
     settings.apply({
@@ -55,6 +66,21 @@ const select = (code) => {
       Color: code,
     });
   }
+};
+const selectRgb = (color) => {
+  lastRgb.value = [...color];
+  item.Selected.Color = [...color];
+  settings.apply({ Index: "Xenons", Type: "Color", Color: [...color] });
+};
+const setMode = (mode) => {
+  if (mode === "off") {
+    toggle(false);
+    return;
+  }
+  colorTab.value = mode;
+  toggle(true);
+  if (mode === "preset") select(lastPreset.value);
+  else selectRgb(lastRgb.value);
 };
 </script>
 
@@ -65,12 +91,17 @@ const select = (code) => {
       <TabButton
         :active="!item.Selected.Enable"
         label="Desativado"
-        @click="toggle(false)"
+        @click="setMode('off')"
       />
       <TabButton
-        :active="item.Selected.Enable"
-        label="Ativado"
-        @click="toggle(true)"
+        :active="item.Selected.Enable && colorTab === 'preset'"
+        label="Predefinido"
+        @click="setMode('preset')"
+      />
+      <TabButton
+        :active="item.Selected.Enable && colorTab === 'rgb'"
+        label="Customizado"
+        @click="setMode('rgb')"
       />
     </div>
     <Transition name="fade">
@@ -78,6 +109,11 @@ const select = (code) => {
         v-if="item.Selected.Enable"
         class="flex-1 overflow-hidden overflow-y-auto scrollbar-hide flex flex-col items-center text-center gap-2"
       >
+        <div v-if="colorTab === 'rgb'" class="flex flex-col items-center gap-4 py-4">
+          <p class="text-sm text-white/60">Escolha uma cor personalizada</p>
+          <ButtonColor :color="Array.isArray(item.Selected.Color) ? item.Selected.Color : [255, 255, 255]" @save="selectRgb" />
+        </div>
+        <template v-else>
         <div
           v-for="(color, index) in colors"
           :key="index"
@@ -123,6 +159,7 @@ const select = (code) => {
             </p>
           </button>
         </div>
+        </template>
       </div>
     </Transition>
   </div>

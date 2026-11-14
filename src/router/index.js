@@ -12,8 +12,13 @@ import WindowTint from "@views/WindowTint.vue";
 import VehicleExtras from "@views/VehicleExtras.vue";
 import PlateHolder from "@views/PlateHolder.vue";
 import Turbo from "@views/Turbo.vue";
+import AirSuspension from "@views/AirSuspension.vue";
+import ExhaustEffects from "@views/ExhaustEffects.vue";
 
 const routes = [
+  { path: "/Pops", name: "Pops", component: ExhaustEffects },
+  { path: "/Wastegate", name: "Wastegate", component: ExhaustEffects },
+  { path: "/Purge", name: "Purge", component: ExhaustEffects },
   { path: "/", name: "Home", component: Home },
   { path: "/Respray", name: "Respray", component: Respray },
   {
@@ -23,7 +28,7 @@ const routes = [
   },
   { path: "/Wheels", name: "Wheels", component: Wheels },
   {
-    path: "/Wheels/:category(TyreSmoke|CustomTyres|Bespokes|Highend|Lowrider|Muscle|Offroad|Originals|Sport|Streets|Super|Suv|Trackers|Tuner)",
+    path: "/Wheels/:category(CamberFront|CamberRear|OffsetFront|OffsetRear|TyreSmoke|CustomTyres|Bespokes|Highend|Lowrider|Muscle|Offroad|Originals|Sport|Streets|Super|Suv|Trackers|Tuner)",
     name: "WheelsCategory",
     component: WheelsCategory,
   },
@@ -66,6 +71,7 @@ const routes = [
   { path: "/FuelTank", name: "FuelTank", component: Page },
   { path: "/Roof", name: "Roof", component: Page },
   { path: "/SuspensionUpgrade", name: "SuspensionUpgrade", component: Page },
+  { path: "/AirSuspension", name: "AirSuspension", component: AirSuspension },
   {
     path: "/TransmissionUpgrade",
     name: "TransmissionUpgrade",

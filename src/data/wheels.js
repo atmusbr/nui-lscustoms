@@ -13,6 +13,10 @@ import Tuner from "@icons/Tuner.vue";
  * (fumaça) são especiais; as demais são os modKits de roda por classe.
  */
 export default {
+  CamberFront: { id: -3, name: "Cambagem", icon: markRaw(Tyre) },
+  CamberRear: { id: -4, name: "Cambagem traseira", icon: markRaw(Tyre) },
+  OffsetFront: { id: -5, name: "Offset", icon: markRaw(Tyre) },
+  OffsetRear: { id: -6, name: "Offset traseiro", icon: markRaw(Tyre) },
   CustomTyres: { id: -1, name: "Adesivo", icon: markRaw(Tyre) },
   TyreSmoke: { id: 20, name: "Fumaça", icon: markRaw(Tyre) },
   Bespokes: { id: 9, name: "Bespokes", icon: markRaw(Tyre) },

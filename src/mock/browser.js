@@ -156,6 +156,10 @@ if (import.meta.env.DEV && isBrowser()) {
     BrakeUpgrade: part(3, 3000),
     TransmissionUpgrade: part(3, 4000),
     SuspensionUpgrade: part(4, 2500),
+    AirSuspension: { Installed: 0, Selected: 0, Price: 2500 },
+    Pops: { Installed: 0, Selected: 0, Price: 1500 },
+    Wastegate: { Installed: 0, Selected: 0, Price: 1500 },
+    Purge: { Installed: 0, Selected: 0, Price: 1500 },
     ShieldingUpgrade: part(5, 6000),
     // toggles / especiais — ativos
     Turbo: { Selected: 1, Price: 8000 },
@@ -191,8 +195,12 @@ if (import.meta.env.DEV && isBrowser()) {
       DashboardColour: { Selected: 64, Installed: 0, Price: 1000 },
       InteriorColour: { Selected: 53, Installed: 0, Price: 1000 },
     },
-    // rodas — todas as 14 categorias
+    // rodas — categorias e ajustes disponíveis
     Wheels: {
+      CamberFront: { Installed: 0, Selected: 0, Price: 1500 },
+      CamberRear: { Installed: 0, Selected: 0, Price: 1500 },
+      OffsetFront: { Installed: 0.8, Selected: 0.8, Price: 1500 },
+      OffsetRear: { Installed: 0.8, Selected: 0.8, Price: 1500 },
       Sport: part(20, 1500, 0, 0),
       Muscle: part(15, 1500),
       Lowrider: part(12, 1700),
@@ -247,6 +255,7 @@ if (import.meta.env.DEV && isBrowser()) {
 
   const callbacks = {
     Theme: () => getTheme(),
+    PreviewExhaust: () => ({}),
     Apply: (b) => {
       console.log("[mock] Apply", b);
       if (!mockCustoms || !b?.Index) return {};
@@ -265,7 +274,9 @@ if (import.meta.env.DEV && isBrowser()) {
               : b.Color;
         } else if (b.Index === "Wheels") {
           target.Selected =
-            b.Color !== undefined
+            b.Value !== undefined
+              ? b.Value
+              : b.Color !== undefined
               ? b.Color
               : b.Enable !== undefined
                 ? b.Enable
@@ -275,6 +286,8 @@ if (import.meta.env.DEV && isBrowser()) {
         } else if (b.Index === "Neons" || b.Index === "Xenons") {
           if (b.Type === "Toggle") target.Selected.Enable = b.Enable;
           if (b.Type === "Color") target.Selected.Color = b.Color;
+        } else if (b.Index === "AirSuspension") {
+          target.Selected = b.Value;
         } else if (b.Index === "Turbo") {
           target.Selected = b.Enable ? 1 : 0;
         } else {
