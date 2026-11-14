@@ -30,7 +30,7 @@ const select = (value) => {
     </div>
     <div v-if="key === 'Purge'" class="w-full text-xs py-3 px-4 bg-from/50 rounded-lg ring-1 ring-white/5 flex items-center gap-3">
       <Info class="w-5 h-5 min-w-5 text-main" />
-      <p class="text-white/50">Pressione <span class="font-semibold text-white/80">X</span> enquanto dirige para ativar o purgador.</p>
+      <p class="text-white/50 leading-5 translate-y-px">Pressione <span class="font-semibold text-white/80">X</span> enquanto dirige para ativar o purgador.</p>
     </div>
   </div>
 </template>
