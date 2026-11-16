@@ -19,7 +19,6 @@ import Spinner from "@icons/Spinner.vue";
 import Wheels from "@icons/Wheels.vue";
 import catalog from "@data/catalog";
 import fetchNui from "@utils/fetchNui";
-import { notify } from "@stores/notifications";
 import { theme } from "@stores/theme";
 import { admin, pushDialog, popDialog } from "@stores/admin";
 
@@ -87,13 +86,9 @@ async function save() {
       Tiers: draft[category].Tiers ?? null,
     }));
     const response = await fetchNui("SavePrices", payload);
-    if (!response?.Success) {
-      notify({ type: "vermelho", title: "Atenção", text: response?.Message || "Não foi possível salvar." });
-      return;
-    }
-    admin.prices = response.Prices;
+    if (!response) return;
+    admin.prices = response;
     dirty.clear();
-    notify({ type: "verde", title: "Tudo certo", text: response.Message });
   } finally {
     saving.value = false;
   }

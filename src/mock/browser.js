@@ -7,6 +7,18 @@ import isBrowser from "@utils/isBrowser";
 import catalog from "@data/catalog";
 
 if (import.meta.env.DEV && isBrowser()) {
+
+  const notifyResult = (success, message, result = success) => {
+    if (message) {
+      window.postMessage({
+        Action: "Notify",
+        Payload: { Title: success ? "Sucesso" : "Atenção", Message: message, Type: success ? "verde" : "amarelo" },
+      }, "*");
+    }
+
+    return result;
+  };
+
   const RESOURCE = "lscustoms";
   const THEME_URL = "https://cdn.atmus.dev.br/theme.json";
   const BACKGROUND_URL = "https://cdn.atmus.dev.br/background-vehicle.jpg";
@@ -311,12 +323,9 @@ if (import.meta.env.DEV && isBrowser()) {
       const current = body.Id ? shops.find((s) => s.Id === body.Id) : null;
       const name = (body.Name || "").trim();
       if (!name)
-        return { Success: false, Message: "Informe um nome para a mecânica." };
+        return notifyResult(false, "Informe um nome para a mecânica.");
       if (!body.Coords || !body.Coords.length)
-        return {
-          Success: false,
-          Message: "Adicione ao menos uma baia no mapa.",
-        };
+        return notifyResult(false, "Adicione ao menos uma baia no mapa.");
 
       const saved = {
         Id: current ? current.Id : nextShopId++,
@@ -334,11 +343,7 @@ if (import.meta.env.DEV && isBrowser()) {
       else shops.push(saved);
       shops.sort((a, b) => a.Id - b.Id);
 
-      return {
-        Success: true,
-        Message: current ? "Mecânica atualizada." : "Mecânica criada.",
-        Shop: clone(saved),
-      };
+      return notifyResult(true, current ? "Mecânica atualizada." : "Mecânica criada.", clone(saved));
     },
 
     DeleteShop: ({ Id }) => {
@@ -380,10 +385,7 @@ if (import.meta.env.DEV && isBrowser()) {
       const rows = Array.isArray(body) ? body : [];
       for (const row of rows) {
         if (!prices.some((p) => p.Category === row.Category)) {
-          return {
-            Success: false,
-            Message: `Categoria "${row.Category}" não existe.`,
-          };
+          return notifyResult(false, `Categoria "${row.Category}" não existe.`);
         }
       }
       for (const row of rows) {
@@ -391,7 +393,7 @@ if (import.meta.env.DEV && isBrowser()) {
         existing.Price = row.Price ?? null;
         existing.Tiers = row.Tiers ? [...row.Tiers] : null;
       }
-      return { Success: true, Message: "Preços salvos.", Prices: clone(prices) };
+      return notifyResult(true, "Preços salvos.", clone(prices));
     },
   };
 

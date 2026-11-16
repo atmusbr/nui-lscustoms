@@ -1,4 +1,5 @@
 <script setup>
+import { notify } from "@stores/notifications";
 import { ref, watch, onMounted } from "vue";
 import { useRouter } from "vue-router";
 
@@ -117,6 +118,11 @@ onMounted(() => {
     shadow: { variable: "shadow", default: true },
     currency: { variable: "currency", default: "$" },
   });
+});
+
+useNuiEvent("Notify", (payload) => {
+  const { Title, Message, Type } = payload ?? {};
+  if (Message) notify({ type: Type, title: Title, text: Message });
 });
 </script>
 
